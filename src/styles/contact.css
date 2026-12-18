@@ -293,6 +293,14 @@
     font-size: 11px;
 }
 
+.contact-form .contact-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    min-height: 1px;
+    overflow: hidden;
+}
+
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
@@ -375,6 +383,12 @@
 .contact-submit:hover {
     transform: translateY(-2px);
     background: #d74735;
+}
+
+.contact-submit:disabled {
+    cursor: wait;
+    opacity: .65;
+    transform: none;
 }
 
 .contact-submit:focus-visible {

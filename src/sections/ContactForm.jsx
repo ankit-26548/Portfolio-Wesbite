@@ -6,6 +6,7 @@ const contactEmail = 'rajputankit26548@gmail.com'
 function ContactForm() {
     const [status, setStatus] = useState('')
     const [isOpen, setIsOpen] = useState(false)
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const dialogRef = useRef(null)
 
     useEffect(() => {
@@ -14,26 +15,35 @@ function ContactForm() {
         dialogRef.current.querySelector('input')?.focus({ preventScroll: true })
     }, [isOpen])
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault()
-        const formData = new FormData(event.currentTarget)
-        const name = formData.get('name').trim()
-        const email = formData.get('email').trim()
-        const company = formData.get('company').trim()
-        const projectType = formData.get('projectType')
-        const message = formData.get('message').trim()
-        const subject = `Project enquiry from ${name}`
-        const body = [
-            `Name: ${name}`,
-            `Email: ${email}`,
-            company ? `Company: ${company}` : '',
-            `Project type: ${projectType}`,
-            '',
-            message,
-        ].filter(Boolean).join('\n')
+        const form = event.currentTarget
+        const formData = new FormData(form)
+        const name = String(formData.get('name') || '').trim()
+        formData.set('_subject', `Project enquiry from ${name}`)
+        formData.set('_template', 'table')
 
-        setStatus('Your email app should open with a ready-to-send draft.')
-        window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        setIsSubmitting(true)
+        setStatus('Sending your enquiry...')
+
+        try {
+            const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: formData,
+            })
+            const result = await response.json()
+            if (!response.ok || ![true, 'true'].includes(result.success)) {
+                throw new Error(result.message || 'The enquiry could not be sent. Please try again.')
+            }
+
+            form.reset()
+            setStatus('Enquiry sent. I’ll be in touch soon.')
+        } catch (error) {
+            setStatus(error.message || 'The enquiry could not be sent. Please try again.')
+        } finally {
+            setIsSubmitting(false)
+        }
     }
 
     return (
@@ -70,6 +80,7 @@ function ContactForm() {
                         </button>
                     </div>
                     <form className="contact-form" onSubmit={handleSubmit}>
+                        <input className="contact-honeypot" aria-hidden="true" autoComplete="off" name="_honey" tabIndex={-1} type="text" />
                         <div className="form-row">
                             <label>
                                 <span>Your name</span>
@@ -101,8 +112,10 @@ function ContactForm() {
                             <textarea name="message" placeholder="The idea, the challenge, or where you need a hand..." rows="3" required />
                         </label>
                         <div className="form-footer">
-                            <p aria-live="polite">{status || 'Your email app opens with a draft. Nothing is sent without your approval.'}</p>
-                            <button className="contact-submit" type="submit">Send enquiry <Send aria-hidden="true" /></button>
+                            <p aria-live="polite">{status || 'Your enquiry will be delivered to my email via FormSubmit.'}</p>
+                            <button className="contact-submit" type="submit" disabled={isSubmitting}>
+                                {isSubmitting ? 'Sending...' : 'Send enquiry'} <Send aria-hidden="true" />
+                            </button>
                         </div>
                     </form>
                 </div>

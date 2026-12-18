@@ -1,6 +1,7 @@
 import BrandLogo from '../components/ui/BrandLogo'
 import ProjectGrid from '../components/projects/ProjectGrid'
 import ExperienceSection from './ExperienceSection'
+import CompaniesSection from './CompaniesSection'
 import ContactForm from './ContactForm'
 import { projects } from '../data/siteData'
 
@@ -27,6 +28,8 @@ function StudioPage({ onNavigate }) {
       </section>
 
       <ExperienceSection />
+
+      <CompaniesSection />
 
       <section className="studio-projects" aria-label="Development capabilities">
         <ProjectGrid projects={projects} />
