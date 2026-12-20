@@ -12,7 +12,7 @@ function ProjectGrid({ projects }) {
   return (
     <div className="grid w-full grid-cols-1 border border-black bg-ochi-cream md:grid-cols-2">
       {projects.map((project, index) => (
-        <a
+        project.link ? <a
           key={project.id}
           href={project.link}
           target="_blank"
@@ -66,7 +66,20 @@ function ProjectGrid({ projects }) {
               <ExternalLink size={14} />
             </div>
           </div>
-        </a>
+        </a> : <article
+          key={project.id}
+          className={`group relative flex min-h-[320px] flex-col justify-between overflow-hidden p-8 transition-all duration-500 ease-out md:min-h-[380px] md:p-10 ${borderClasses[index] ?? ''}`}
+        >
+          <div className="pointer-events-none absolute inset-0 z-0 bg-ochi-cream" />
+          <div className="relative z-10 mb-12 flex items-center justify-between md:mb-16">
+            <span className="font-mono text-sm tracking-widest text-black/70">{project.id}</span>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-black/45">Case study</span>
+          </div>
+          <div className="relative z-10 space-y-5 md:space-y-6">
+            <h3 className="font-mono text-2xl font-normal tracking-tight text-black md:text-3xl lg:text-4xl">{project.title}</h3>
+            <p className="max-w-md font-mono text-sm leading-relaxed text-black/70">{project.description}</p>
+          </div>
+        </article>
       ))}
     </div>
   )
