@@ -40,10 +40,10 @@ export const projects = [
   },
   {
     id: '02',
-    title: 'Full-stack applications',
+    title: 'VirtualR — immersive landing page',
     description:
-      'From discovery through launch, every decision balances user experience, technical clarity, and long-term product value.',
-    link: 'https://ochi-ankit.netlify.app/',
+      'A polished, immersive web experience with 3D-inspired visuals, responsive layouts, and interactive motion.',
+    link: 'https://virtualr-topaz-nu.vercel.app/#',
     image:
       'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&q=80&w=1000',
     previewImage:
@@ -51,10 +51,10 @@ export const projects = [
   },
   {
     id: '03',
-    title: 'API & systems design',
+    title: 'AyushPay — subscriber management',
     description:
-      'From discovery through launch, every decision balances user experience, technical clarity, and long-term product value.',
-    link: 'https://ochi-ankit.netlify.app/',
+      'A healthcare platform admin portal covering subscriber accounts, hospital workflows, diagnostics, virtual consultations, and partner operations.',
+    link: '',
     image:
       'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&q=80&w=1000',
     previewImage:
