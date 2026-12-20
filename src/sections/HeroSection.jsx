@@ -33,7 +33,15 @@ function HeroSection({ onNavigate }) {
         <a className="brand" href="/" onClick={(event) => { event.preventDefault(); onNavigate('/') }} aria-label="Ankit Pundhir home"><span className="brand-full"><BrandLogo />ANKIT PUNDHIR <small>FULL STACK DEVELOPER</small></span><span className="brand-mark">AP</span></a>
         <div className="header-actions"><button className="work-link" onClick={() => onNavigate('/work')}>Selected work</button><a className="contact-link" href="#contact">Contact <b>↗</b></a></div>
       </header>
-      <div className="content-panel"><div className="event-row"><InteractiveEyes /><div><p>Available for global teams</p><span>Product · Web · Platforms</span></div></div><div className="copy-block"><h1>Full Stack<br />Developer for<br />Digital Products</h1><p>I design and build thoughtful web experiences,<br />from polished interfaces to scalable systems<br />that support ambitious businesses.</p></div><nav className="hero-pagination" aria-label="Featured work controls"><button aria-label="Previous slide"><Arrow direction="left" /></button><button aria-label="Next slide"><Arrow direction="right" /></button></nav></div>
+      <div className="content-panel"><div className="event-row"><InteractiveEyes /><div><p>Available for global teams</p><span>Product · Web · Platforms</span></div></div><div className="copy-block"><h1>Full Stack<br />Developer for<br />Digital Products</h1><p>
+        I build scalable web applications and backend systems
+        <br />
+        using Python, Django, React and PostgreSQL. I enjoy
+        <br />
+        solving real-world engineering problems, building secure APIs
+        <br />
+        and integrating complex business workflows into reliable products.
+      </p></div><nav className="hero-pagination" aria-label="Featured work controls"><button aria-label="Previous slide"><Arrow direction="left" /></button><button aria-label="Next slide"><Arrow direction="right" /></button></nav></div>
       <div className="art-panel"><img src={architecturalDrawing} alt="Monochrome illustration of a contemporary building" /></div>
       <button className="magic-badge" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? 'Show project details' : 'Focus on architectural image'} aria-pressed={collapsed}><span>✦</span><span>✦</span><span>✦</span><em>╲</em></button><span className="corner-diamond" aria-hidden="true" />
     </section>
